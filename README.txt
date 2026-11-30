@@ -14,10 +14,12 @@ inside that encounter; only defeating Phase 3 opens the next level's story and
 shop. Enemy waves and boss patterns grow harder across the campaign.
 Before the title screen appears, the game detects touch-first devices from
 browser touch-point and primary-pointer capabilities and selects matching
-control guidance. Use the visible control-mode button at the top of the game
-to switch between touch and keyboard controls, including on hybrid devices;
-your choice is remembered in that browser. The layout responds to narrow
-screens, and touch controls appear whenever touch mode is selected.
+control guidance. Use Settings to choose a virtual joystick or the larger
+arrow pad for touch movement; that choice is saved in the browser. Use the
+visible control-mode button at the top of the game to switch between touch and
+keyboard controls, including on hybrid devices; this choice is also remembered.
+The layout responds to narrow screens, and touch controls appear whenever touch
+mode is selected.
 
 STORY AND SHOP
 --------------
@@ -55,9 +57,10 @@ Mouse/touch         Start, select a command/shop item, or attack in the arena
 Enter / Space       Continue story, start the next battle, or confirm an ending
 M                   Mute / unmute synthesized music and sound cues
 
-In touch mode, use the on-screen directional pad to move, hold DASH while
-moving to dodge, and tap the Attack, Act, Item, or Mercy buttons. Act buttons
-switch to Listen, Ground, Boundary, and Back while choosing an Act.
+In touch mode, drag the virtual joystick to move or pick the larger arrow pad
+in Settings. Hold DASH while moving to dodge, and tap the Attack, Act, Item, or
+Mercy buttons. Act buttons switch to Listen, Ground, Boundary, and Back while
+choosing an Act.
 
 Each committed non-Mercy command begins the Hollow Listener's attack turn;
 Mercy ends the campaign when available. Dodge with movement and dash during the

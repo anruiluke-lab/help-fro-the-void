@@ -16,6 +16,13 @@ body{display:grid;place-items:center;overflow:hidden;background:radial-gradient(
 .topline-right{display:flex;align-items:center;gap:9px}
 .mode-toggle{min-height:32px;padding:4px 9px;border:1px solid rgba(187,157,255,.32);border-radius:6px;background:rgba(31,25,54,.88);color:#e4daf5;font:9px "DM Mono",monospace;letter-spacing:0;text-transform:uppercase;touch-action:manipulation}
 .mode-toggle:hover{border-color:#b99bff;background:rgba(108,81,158,.45)}
+.settings-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 6px 9px;padding:9px 12px;border:1px solid rgba(187,157,255,.24);border-radius:8px;background:rgba(16,14,34,.94);color:#cfc6df;font:11px "DM Mono",monospace}
+.settings-panel[hidden]{display:none}
+.settings-options{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0;padding:0;border:0}
+.settings-options legend{margin-bottom:6px;color:#a99bbb;font-size:9px;text-transform:uppercase}
+.settings-options label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
+.settings-options input{accent-color:#b99bff}
+.settings-note{margin:0;color:#9188a5;font:10px "Space Grotesk",system-ui,sans-serif}
 .dot{width:7px;height:7px;border-radius:50%;background:#83ead4;box-shadow:0 0 11px #83ead4}
 .stage{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(187,157,255,.25);border-radius:13px;background:#0a0817;box-shadow:0 28px 95px rgba(0,0,0,.62),0 0 52px rgba(117,76,223,.12)}
 canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}
@@ -34,6 +41,20 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
 .touch-controls[hidden]{display:none}
 .touch-controls button{min-height:44px;border:1px solid rgba(187,157,255,.32);border-radius:8px;background:rgba(31,25,54,.92);color:#e8e0f5;font:600 12px "DM Mono",monospace;touch-action:none;user-select:none;-webkit-user-select:none}
 .touch-controls button:active,.touch-controls button.pressed{background:rgba(108,81,158,.8);border-color:#b99bff}
+.touch-pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:4px;justify-content:center;align-content:center}
+.touch-pad[hidden],.virtual-joystick[hidden]{display:none}
+.touch-pad [data-key="w"]{grid-column:2;grid-row:1}
+.touch-pad [data-key="a"]{grid-column:1;grid-row:2}
+.touch-pad [data-key="s"]{grid-column:2;grid-row:2}
+.touch-pad [data-key="d"]{grid-column:3;grid-row:2}
+.touch-pad button{min-width:44px;min-height:44px;font-size:19px}
+.virtual-joystick{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#a99bbb;font:8px "DM Mono",monospace;touch-action:none;user-select:none;-webkit-user-select:none}
+.joystick-track{position:relative;width:clamp(112px,30vw,148px);aspect-ratio:1;border:1px solid rgba(187,157,255,.42);border-radius:50%;background:radial-gradient(circle,rgba(131,234,212,.08),rgba(108,81,158,.16) 65%,rgba(16,14,34,.65));box-shadow:inset 0 0 18px rgba(131,234,212,.09);touch-action:none}
+.joystick-track:before,.joystick-track:after{position:absolute;content:"";background:rgba(187,157,255,.18)}
+.joystick-track:before{top:50%;left:10%;width:80%;height:1px}
+.joystick-track:after{top:10%;left:50%;width:1px;height:80%}
+.joystick-knob{position:absolute;top:50%;left:50%;width:48%;height:48%;border:1px solid rgba(208,255,245,.75);border-radius:50%;background:radial-gradient(circle at 35% 30%,#bbfff1,#55cbb4 65%,#277b71);box-shadow:0 0 18px rgba(131,234,212,.5);transform:translate(-50%,-50%);pointer-events:none}
+.virtual-joystick.is-active .joystick-knob{box-shadow:0 0 26px rgba(131,234,212,.82)}
 body.touch-layout{display:block;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 body.touch-layout .shell{margin:0 auto}
 @media(max-width:680px),(pointer:coarse){
@@ -43,11 +64,8 @@ body.touch-layout .shell{margin:0 auto}
   .topline{height:28px;font-size:8px}
   .topline .signal{display:none}
   .touch-controls.mode-touch{grid-template-columns:minmax(132px,.85fr) minmax(0,1.15fr)}
-  .touch-pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);gap:4px;justify-content:center;align-content:center}
-  .touch-pad [data-key="w"]{grid-column:2;grid-row:1}
-  .touch-pad [data-key="a"]{grid-column:1;grid-row:2}
-  .touch-pad [data-key="s"]{grid-column:2;grid-row:2}
-  .touch-pad [data-key="d"]{grid-column:3;grid-row:2}
+  .touch-pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px)}
+  .touch-pad button{min-width:48px;min-height:48px;font-size:21px}
   .touch-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-content:center}
   .touch-actions button{font-size:10px}
   .mobile-shop{display:block;margin-top:8px;padding:8px;border:1px solid rgba(187,157,255,.2);border-radius:10px;background:rgba(16,14,34,.88)}
@@ -62,12 +80,20 @@ body.touch-layout .shell{margin:0 auto}
   .foot{align-items:flex-start;gap:8px;flex-direction:column;font-size:9px;padding-top:8px}
   .foot .keys{gap:7px}
 }
-@media(max-width:380px){.shell{padding-right:8px;padding-left:8px}.touch-pad{grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px)}.touch-controls{grid-template-columns:minmax(120px,.8fr) minmax(0,1.2fr);gap:5px}.touch-actions{gap:4px}.touch-actions button{font-size:9px}}
+@media(max-width:380px){.shell{padding-right:8px;padding-left:8px}.settings-panel{align-items:flex-start;flex-direction:column;gap:5px}.touch-controls.mode-touch{grid-template-columns:1fr}.touch-pad{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px)}.touch-pad button{min-width:56px;min-height:56px;font-size:23px}.touch-controls{gap:5px}.touch-actions{gap:4px}.touch-actions button{font-size:9px}.joystick-track{width:min(38vw,148px)}}
 </style>
 </head>
 <body>
 <main class="shell">
-  <div class="topline"><span>NULLSPACE // ELEVEN LEVELS</span><div class="topline-right"><span class="signal"><i class="dot"></i> SIGNAL STABLE</span><button id="controlModeToggle" class="mode-toggle" type="button" aria-label="Switch input mode"></button></div></div>
+  <div class="topline"><span>NULLSPACE // ELEVEN LEVELS</span><div class="topline-right"><span class="signal"><i class="dot"></i> SIGNAL STABLE</span><button id="settingsToggle" class="mode-toggle" type="button" aria-controls="touchSettings" aria-expanded="false">SETTINGS</button><button id="controlModeToggle" class="mode-toggle" type="button" aria-label="Switch input mode"></button></div></div>
+  <section class="settings-panel" id="touchSettings" hidden aria-label="Game settings">
+    <fieldset class="settings-options">
+      <legend>Touch movement control</legend>
+      <label><input type="radio" name="touchControlStyle" value="joystick"> Virtual joystick</label>
+      <label><input type="radio" name="touchControlStyle" value="arrows"> Larger arrow pad</label>
+    </fieldset>
+    <p class="settings-note">Dash, commands, and keyboard controls stay available in either mode.</p>
+  </section>
   <section class="stage" aria-label="Game screen">
     <canvas id="game" width="960" height="600" tabindex="0" aria-label="Help fro the void game canvas"></canvas>
   </section>
@@ -79,7 +105,11 @@ body.touch-layout .shell{margin:0 auto}
     <button class="mobile-shop-begin" id="mobileShopBegin" type="button">BEGIN BATTLE</button>
   </div>
   <div class="touch-controls" id="touchControls" aria-label="Touch controls">
-    <div class="touch-pad" role="group" aria-label="Move">
+    <div class="virtual-joystick" id="virtualJoystick" role="group" aria-roledescription="joystick" tabindex="0" aria-label="Virtual joystick. Drag the stick to move in any direction; keyboard arrow keys also work.">
+      <div class="joystick-track" id="joystickTrack" aria-hidden="true"><div class="joystick-knob" id="joystickKnob"></div></div>
+      <span>DRAG TO MOVE</span>
+    </div>
+    <div class="touch-pad" id="touchPad" role="group" aria-label="Directional movement pad" hidden>
       <button type="button" data-key="w" aria-label="Move up">▲</button>
       <button type="button" data-key="a" aria-label="Move left">◀</button>
       <button type="button" data-key="s" aria-label="Move down">▼</button>
@@ -111,6 +141,12 @@ body.touch-layout .shell{margin:0 auto}
   const mobileShopGrid = document.getElementById("mobileShopGrid");
   const mobileShopBegin = document.getElementById("mobileShopBegin");
   const controlModeToggle = document.getElementById("controlModeToggle");
+  const settingsToggle = document.getElementById("settingsToggle");
+  const touchSettings = document.getElementById("touchSettings");
+  const touchPad = document.getElementById("touchPad");
+  const virtualJoystick = document.getElementById("virtualJoystick");
+  const joystickTrack = document.getElementById("joystickTrack");
+  const joystickKnob = document.getElementById("joystickKnob");
   const controlHints = document.getElementById("controlHints");
   const ctx = canvas.getContext("2d");
   const W = 960, H = 600;
@@ -124,6 +160,8 @@ body.touch-layout .shell{margin:0 auto}
   const detectedControlMode=touchCapable||coarsePointer?"touch":"keyboard";
   const savedControlMode=localStorage.getItem("void-controls");
   const initialControlMode=savedControlMode==="touch"||savedControlMode==="keyboard"?savedControlMode:detectedControlMode;
+  const savedTouchControlStyle=localStorage.getItem("void-touch-style");
+  const initialTouchControlStyle=savedTouchControlStyle==="arrows"||savedTouchControlStyle==="joystick"?savedTouchControlStyle:"joystick";
   const stageNames=["ECHO SHALLOWS","FRACTURE GARDEN","HEART OF THE VOID","GLASS CURRENT","MOURNING REACH","THE DROWNED ARCHIVE","WOUND CHOIR","STARLESS MARKET","BLUE EMBER","LAST SHORE","QUIET MERIDIAN"];
   const stagePalettes=[
     {center:"#21183b",mid:"#100d22",edge:"#090817",grid:"rgba(178,150,255,.035)",accent:"#b59aff"},
@@ -149,7 +187,7 @@ body.touch-layout .shell{margin:0 auto}
     coil:{hp:44,fire:1.9,color:"#ffcf70",bar:"#ffcf70",label:"#fff0b7"}
   };
   const game = {
-    screen:"title", level:0, phase:0, controlMode:initialControlMode, elapsed:0, phaseTime:0, spawnTime:0, shake:0,
+    screen:"title", level:0, phase:0, controlMode:initialControlMode, touchControlStyle:initialTouchControlStyle, elapsed:0, phaseTime:0, spawnTime:0, shake:0,
     turn:"player", turnMode:"command", turnNo:0, turnTimer:0, warningTimer:0,
     lockX:W*.5, lockY:arena.y+arena.h-48, turnOpening:true,
     flash:0, score:0, best:Number(localStorage.getItem("void-best") || 0),
@@ -163,6 +201,8 @@ body.touch-layout .shell{margin:0 auto}
     banner:0, last:0, phaseBanner:stageNames[0]
   };
   let mobileShopSignature="";
+  let joystickPointerId=null;
+  let joystickVector={x:0,y:0};
   function syncControlModeUI(){
     const touch=game.controlMode==="touch";
     document.body.classList.toggle("touch-layout",touch);
@@ -174,12 +214,22 @@ body.touch-layout .shell{margin:0 auto}
       controlModeToggle.setAttribute("aria-label",`Switch to ${touch?"keyboard":"touch"} controls`);
       controlModeToggle.setAttribute("aria-pressed",String(touch));
     }
-    if(controlHints)controlHints.textContent=touch?"TOUCH PAD MOVE // HOLD DASH // TAP ATTACK, ACT, ITEM, MERCY":"WASD MOVE // Z ATTACK // X DASH // TAB TARGET // 1–4 COMMANDS // 1–9,0,Q,E SHOP // M MUTE // P PAUSE";
+    if(touchSettings){
+      for(const option of touchSettings.querySelectorAll('input[name="touchControlStyle"]'))option.checked=option.value===game.touchControlStyle;
+    }
+    if(controlHints)controlHints.textContent=touch?`${game.touchControlStyle==="joystick"?"JOYSTICK":"LARGE ARROWS"} MOVE // HOLD DASH // TAP ATTACK, ACT, ITEM, MERCY`:"WASD MOVE // Z ATTACK // X DASH // TAB TARGET // 1–4 COMMANDS // 1–9,0,Q,E SHOP // M MUTE // P PAUSE";
   }
   function setControlMode(mode){
     if(mode!=="touch"&&mode!=="keyboard")return;
     game.controlMode=mode;keys.clear();game.player.vx=0;game.player.vy=0;mobileShopSignature="";
+    releaseJoystick();
     localStorage.setItem("void-controls",mode);syncControlModeUI();syncTouchControls();
+  }
+  function setTouchControlStyle(style){
+    if(style!=="joystick"&&style!=="arrows")return;
+    if(game.touchControlStyle===style)return;
+    game.touchControlStyle=style;keys.clear();releaseJoystick();game.player.vx=0;game.player.vy=0;
+    localStorage.setItem("void-touch-style",style);syncControlModeUI();syncTouchControls();
   }
   for(let i=0;i<115;i++) game.stars.push({x:rand(0,W),y:rand(0,H),r:rand(.4,1.8),tw:rand(0,7),spd:rand(.15,.8)});
   const musicProfiles={
@@ -278,7 +328,7 @@ body.touch-layout .shell{margin:0 auto}
     game.lastCombatCue=game.elapsed;playCue(name);
   }
   function reset(){
-    keys.clear();mobileShopSignature="";game.last=0;game.screen="story";game.level=0;game.phase=0;game.storyIndex=0;game.elapsed=0;game.phaseTime=0;game.spawnTime=.6;game.bullets=[];game.shots=[];game.beams=[];game.mines=[];game.laneWall=null;game.arenaSqueeze=null;game.comboTimer=0;game.comboRule="";game.laserPulseTimer=0;game.laserPulseIndex=0;game.enemies=[];game.particles=[];game.shake=0;game.flash=0;game.score=0;game.banner=2.4;game.phaseBanner=stageNames[0];game.boss.x=W*.5;game.boss.y=112;game.boss.hp=140;game.boss.maxHp=140;game.boss.t=0;game.boss.calmTime=0;game.boss.vx=0;game.boss.vy=0;game.resonance=0;game.item=1;game.currency=40;game.weaponBonus=0;game.guard=0;game.graceBonus=0;game.shopOwned={nightglass:false,starcleaver:false,heart:false,quickstep:false,guard:false,echoPearl:false,veilLining:false,orbitCasing:false,riftTalisman:false,duskCape:false,mendingDraught:false};game.submenu="";game.commandCd=0;game.ending="fight";game.turn="player";game.turnMode="command";game.turnNo=0;game.turnTimer=0;game.warningTimer=0;game.turnOpening=true;game.stageWaves=Array(stageNames.length).fill(false);game.rainSecondTimer=0;game.nextEnemyId=1;game.lastCombatCue=-1;game.targetId="boss";game.ruleHint="";game.ruleColor="#dfd2f3";game.ruleTime=0;game.notice="";game.noticeTime=0;
+    keys.clear();releaseJoystick();mobileShopSignature="";game.last=0;game.screen="story";game.level=0;game.phase=0;game.storyIndex=0;game.elapsed=0;game.phaseTime=0;game.spawnTime=.6;game.bullets=[];game.shots=[];game.beams=[];game.mines=[];game.laneWall=null;game.arenaSqueeze=null;game.comboTimer=0;game.comboRule="";game.laserPulseTimer=0;game.laserPulseIndex=0;game.enemies=[];game.particles=[];game.shake=0;game.flash=0;game.score=0;game.banner=2.4;game.phaseBanner=stageNames[0];game.boss.x=W*.5;game.boss.y=112;game.boss.hp=140;game.boss.maxHp=140;game.boss.t=0;game.boss.calmTime=0;game.boss.vx=0;game.boss.vy=0;game.resonance=0;game.item=1;game.currency=40;game.weaponBonus=0;game.guard=0;game.graceBonus=0;game.shopOwned={nightglass:false,starcleaver:false,heart:false,quickstep:false,guard:false,echoPearl:false,veilLining:false,orbitCasing:false,riftTalisman:false,duskCape:false,mendingDraught:false};game.submenu="";game.commandCd=0;game.ending="fight";game.turn="player";game.turnMode="command";game.turnNo=0;game.turnTimer=0;game.warningTimer=0;game.turnOpening=true;game.stageWaves=Array(stageNames.length).fill(false);game.rainSecondTimer=0;game.nextEnemyId=1;game.lastCombatCue=-1;game.targetId="boss";game.ruleHint="";game.ruleColor="#dfd2f3";game.ruleTime=0;game.notice="";game.noticeTime=0;
     Object.assign(game.player,{x:W*.5,y:arena.y+arena.h-48,hp:100,maxHp:100,invuln:0,dash:0,dashCd:0,dashCooldown:.8,shotCd:0,vx:0,vy:0});
     playCue("story");
   }
@@ -783,12 +833,13 @@ body.touch-layout .shell{margin:0 auto}
     amount=Math.max(1,amount-game.guard);
     p.hp=Math.max(0,p.hp-amount);p.invuln=1.05+game.graceBonus;game.shake=7;game.flash=.18;
     playCue(p.hp<=0||(!wasLow&&p.hp/p.maxHp<=.3)?"critical":"hurt");
-    if(p.hp<=0){game.screen="over";game.turn="player";game.turnMode="command";game.submenu="";game.bullets=[];game.shots=[];game.beams=[];game.mines=[];game.laneWall=null;game.arenaSqueeze=null;game.comboTimer=0;game.rainSecondTimer=0;keys.clear()}
+    if(p.hp<=0){game.screen="over";game.turn="player";game.turnMode="command";game.submenu="";game.bullets=[];game.shots=[];game.beams=[];game.mines=[];game.laneWall=null;game.arenaSqueeze=null;game.comboTimer=0;game.rainSecondTimer=0;keys.clear();releaseJoystick()}
   }
   function move(dt){
     const p=game.player;
     const l=keys.has("a")||keys.has("arrowleft"),r=keys.has("d")||keys.has("arrowright"),u=keys.has("w")||keys.has("arrowup"),dn=keys.has("s")||keys.has("arrowdown");
     let dx=(r?1:0)-(l?1:0),dy=(dn?1:0)-(u?1:0),m=Math.hypot(dx,dy);if(m){dx/=m;dy/=m}
+    if(game.controlMode==="touch"&&game.touchControlStyle==="joystick"&&joystickPointerId!==null){dx=joystickVector.x;dy=joystickVector.y;m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}}
     if((keys.has("x")||keys.has("shift"))&&p.dashCd<=0&&m){p.dash=.14;p.dashCd=p.dashCooldown||.8;playCue("dodge")}
     p.dash=Math.max(0,p.dash-dt);p.dashCd=Math.max(0,p.dashCd-dt);p.invuln=Math.max(0,p.invuln-dt);p.shotCd=Math.max(0,p.shotCd-dt);
     const speed=p.dash>0?570:245,oldX=p.x,oldY=p.y;
@@ -1007,7 +1058,7 @@ body.touch-layout .shell{margin:0 auto}
     ctx.fillStyle="#9f78cf";ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,r=i%2?32:47;const x=Math.cos(a)*r,y=Math.sin(a)*r;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.fill();
     ctx.fillStyle="#f5d6ff";ctx.beginPath();ctx.arc(0,4,4,0,Math.PI*2);ctx.fill();ctx.restore();
     button("ENTER THE QUIET  ↗",413,true);
-    text(game.controlMode==="touch"?"TOUCH PAD MOVE    HOLD DASH    TAP COMMANDS":"MOVE WASD    ATTACK Z    DASH X    TARGET TAB",W/2,481,11,"#a7a0b7","center","DM Mono");
+    text(game.controlMode==="touch"?`${game.touchControlStyle==="joystick"?"JOYSTICK":"LARGE ARROWS"} MOVE    HOLD DASH    TAP COMMANDS`:"MOVE WASD    ATTACK Z    DASH X    TARGET TAB",W/2,481,11,"#a7a0b7","center","DM Mono");
     text("Build resonance. Mercy opens in Level 02, boss Phase 2.",W/2,503,10,"#8d83a2","center","DM Mono");
     text(`PERSONAL BEST  ${String(game.best).padStart(4,"0")}`,W/2,532,10,"#77718b","center","DM Mono");
     text("A GAME FOR ANYONE WHO HAS EVER FELT LIKE TOO MUCH",W/2,570,9,"#625d72","center","DM Mono");
@@ -1071,6 +1122,8 @@ body.touch-layout .shell{margin:0 auto}
     if(!touchControls)return;
     const touch=game.controlMode==="touch";
     touchControls.hidden=!touch||game.screen!=="play"&&game.screen!=="pause";
+    if(virtualJoystick)virtualJoystick.hidden=!touch||game.touchControlStyle!=="joystick";
+    if(touchPad)touchPad.hidden=!touch||game.touchControlStyle!=="arrows";
     if(mobileMenu){
       const menuScreen=["title","story","win","over"].includes(game.screen);
       mobileMenu.hidden=!touch||!menuScreen;
@@ -1135,6 +1188,21 @@ body.touch-layout .shell{margin:0 auto}
     }
     if(game.screen==="play"&&pos.x>arena.x&&pos.x<arena.x+arena.w&&pos.y>arena.y&&pos.y<arena.y+arena.h)chooseCommand(0);
   }
+  function updateJoystick(e){
+    if(!joystickTrack)return;
+    const rect=joystickTrack.getBoundingClientRect(),radius=Math.max(1,Math.min(rect.width,rect.height)*.25);
+    let x=clamp((e.clientX-(rect.left+rect.width/2))/radius,-1,1);
+    let y=clamp((e.clientY-(rect.top+rect.height/2))/radius,-1,1);
+    const magnitude=Math.hypot(x,y);
+    if(magnitude<.16){x=0;y=0}else if(magnitude>1){x/=magnitude;y/=magnitude}
+    joystickVector={x,y};
+    if(joystickKnob)joystickKnob.style.transform=`translate(calc(-50% + ${x*radius}px),calc(-50% + ${y*radius}px))`;
+  }
+  function releaseJoystick(){
+    joystickPointerId=null;joystickVector={x:0,y:0};
+    if(virtualJoystick)virtualJoystick.classList.remove("is-active");
+    if(joystickKnob)joystickKnob.style.transform="translate(-50%,-50%)";
+  }
   window.addEventListener("keydown",e=>{
     const k=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright"," ","escape","tab"].includes(k))e.preventDefault();
     if(k==="m"){toggleMute();return}
@@ -1157,9 +1225,15 @@ body.touch-layout .shell{margin:0 auto}
     keys.add(k);
   });
   window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
-  window.addEventListener("blur",()=>keys.clear());
+  window.addEventListener("blur",()=>{keys.clear();releaseJoystick()});
   canvas.addEventListener("pointermove",e=>{game.pointer=pointerPos(e);game.pointer.active=true});
   canvas.addEventListener("pointerdown",click);
+  if(settingsToggle)settingsToggle.addEventListener("click",()=>{
+    const open=touchSettings.hidden;touchSettings.hidden=!open;settingsToggle.setAttribute("aria-expanded",String(open));
+  });
+  if(touchSettings)for(const option of touchSettings.querySelectorAll('input[name="touchControlStyle"]')){
+    option.addEventListener("change",()=>{if(option.checked)setTouchControlStyle(option.value)});
+  }
   if(controlModeToggle)controlModeToggle.addEventListener("click",()=>setControlMode(game.controlMode==="touch"?"keyboard":"touch"));
   if(mobileShopBegin)mobileShopBegin.addEventListener("click",()=>{soundUnlock();startBattle()});
   if(mobileMenuAction)mobileMenuAction.addEventListener("click",()=>{
@@ -1188,6 +1262,16 @@ body.touch-layout .shell{margin:0 auto}
       const release=()=>control.classList.remove("pressed");
       control.addEventListener("pointerup",release);control.addEventListener("pointercancel",release);control.addEventListener("lostpointercapture",release);
     }
+  }
+  if(joystickTrack){
+    joystickTrack.addEventListener("pointerdown",e=>{
+      if(game.controlMode!=="touch"||game.touchControlStyle!=="joystick"||game.screen!=="play")return;
+      e.preventDefault();soundUnlock();joystickPointerId=e.pointerId;virtualJoystick.classList.add("is-active");
+      if(joystickTrack.setPointerCapture)joystickTrack.setPointerCapture(e.pointerId);updateJoystick(e);
+    });
+    joystickTrack.addEventListener("pointermove",e=>{if(e.pointerId===joystickPointerId)updateJoystick(e)});
+    const endJoystick=e=>{if(e.pointerId===joystickPointerId)releaseJoystick()};
+    joystickTrack.addEventListener("pointerup",endJoystick);joystickTrack.addEventListener("pointercancel",endJoystick);joystickTrack.addEventListener("lostpointercapture",endJoystick);
   }
   window.addEventListener("storage",e=>{if(e.key==="void-best")game.best=Number(e.newValue||0)});
   syncControlModeUI();
