@@ -7,8 +7,11 @@ external assets, install, network connection, or server is required.
 PLAY
 ----
 Open index.html in a modern desktop browser (Edge, Chrome, or Firefox), then
-press Enter or click the title screen. The campaign has 11 distinct levels,
+press Enter or click the title screen. The campaign has 11 separate fights,
 each with its own name, arena palette, story scene, enemy formation, and shop.
+Each fight keeps the Hollow Listener's original three escalating boss phases
+inside that encounter; only defeating Phase 3 opens the next level's story and
+shop. Enemy waves and boss patterns grow harder across the campaign.
 Before the title screen appears, the game detects touch-first devices from
 browser touch-point and primary-pointer capabilities and selects matching
 control guidance. Use the visible control-mode button at the top of the game
@@ -21,9 +24,9 @@ STORY AND SHOP
 Travel through Echo Shallows, Fracture Garden, Heart of the Void, Glass Current,
 Mourning Reach, the Drowned Archive, Wound Choir, Starless Market, Blue Ember,
 Last Shore, and Quiet Meridian. The story follows the Hollow Listener's changing
-relationship with the star it carries. Each level has a fresh boss-health
-encounter; after each victory, the next story interlude and shop open. The
-Listener can be defeated by fighting or spared with Mercy.
+relationship with the star it carries. After each full three-phase fight, the
+next story interlude and shop open before another battle begins. The Listener
+can be defeated by fighting or spared with Mercy.
 
 Start with 40 Echoes and a Warm Stone. The 12 purchasable items are: Warm Stone
 (18 Echoes, +1 healing charge), Nightglass Edge (32, +6 damage per shot),
@@ -46,7 +49,7 @@ Z / J or 1          Attack (three-shot strike; spends 8 resonance)
 Tab                 Cycle attack target (boss by default; minions optional)
 2                   Act (choose Listen, Ground, or Boundary)
 3                   Use one warm-stone charge (restore up to 38 HP)
-4                   Mercy (requires 100 resonance and Level 2 or later)
+4                   Mercy (requires 100 resonance, Level 2, and boss Phase 2+)
 P / Escape          Pause / resume; Escape backs out of Act choices first
 Mouse/touch         Start, select a command/shop item, or attack in the arena
 Enter / Space       Continue story, start the next battle, or confirm an ending
@@ -57,20 +60,25 @@ moving to dodge, and tap the Attack, Act, Item, or Mercy buttons. Act buttons
 switch to Listen, Ground, Boundary, and Back while choosing an Act.
 
 Each committed non-Mercy command begins the Hollow Listener's attack turn;
-Mercy ends the fight when available. Dodge with movement and dash during the
-warning and attack windows. Boss attacks include aimed volleys, bullet rain,
-orbiting bursts, homing shots, and telegraphed laser lanes. Level 2 has a
-single-wave rain and basic vertical/horizontal lasers; Level 3 uses a two-wave
-rain and more frequent laser variants. Later levels add faster, denser patterns
-and additional lasers. Blue attacks hurt
+Mercy ends the campaign when available. Dodge with movement and dash during the
+warning and attack windows. The eight enemy kinds—Motes, Shards, Wisps,
+Wardens, Needles, Gliders, Prisms, and Coils—have distinct silhouettes and
+firing patterns. Each fight spawns one finite enemy wave; it never respawns
+after being defeated or cleared by a boss phase transition.
+
+The three boss phases retain distinct attack sets. Phase 2 includes one falling
+rain wave and basic vertical/horizontal lasers; Phase 3 includes a two-wave rain
+and denser laser variants. Across the 11 fights, later encounters add leading
+volleys, fans, radial rings, homing and bouncing shots, delayed rift mines,
+safe-gap lane walls, moving arena boundaries, sweeping/cross lasers, and
+sequential full-arena blue/orange laser grids. Blue grids damage movement, so
+hold still in a safe lane; orange grids damage stillness, so keep moving between
+the warned lanes. Combined patterns give time to switch rules. Other blue attacks hurt
 if you move during the attack window, so hold still to evade them. Orange
 attacks hurt if you stay still, so keep moving to evade them. Color and warning
 labels state the rule before the strike; the shapes and art are original. After
 each turn, incoming shots clear and commands unlock again.
 
-Each level has one finite enemy wave; defeated enemies never respawn. The
-formations grow and vary through Motes, Shards, Wisps, Wardens, and Needles.
-Each enemy has its own silhouette and attack pattern.
 Attack targets the Hollow Listener by default; use Tab or click a minion to
 select it. Focus the boss at any time to finish the encounter.
 
@@ -79,8 +87,9 @@ and adds 22 resonance. Boundary grants brief invulnerability and adds 16
 resonance. Mercy is unavailable until your choices build full resonance and
 the boss reaches its second phase.
 
-Each level has its own escalating attack patterns; player health, equipment,
-Echoes and unused healing charges carry between battles. Your best score is
+Each fight has a three-phase boss and its own escalating attack patterns;
+player health, equipment, Echoes and unused healing charges carry between
+battles. Your best score is
 saved in the browser's local storage. All visuals are drawn at runtime; the
 music and sound effects are synthesized with the browser's Web Audio API.
 
