@@ -13,6 +13,9 @@ body{display:grid;place-items:center;overflow:hidden;background:radial-gradient(
 .shell{width:min(1120px,100vw);padding:16px}
 .topline{height:35px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 10px;color:#aaa5c0;font:10px "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase}
 .topline .signal{display:flex;gap:8px;align-items:center}
+.topline-right{display:flex;align-items:center;gap:9px}
+.mode-toggle{min-height:32px;padding:4px 9px;border:1px solid rgba(187,157,255,.32);border-radius:6px;background:rgba(31,25,54,.88);color:#e4daf5;font:9px "DM Mono",monospace;letter-spacing:0;text-transform:uppercase;touch-action:manipulation}
+.mode-toggle:hover{border-color:#b99bff;background:rgba(108,81,158,.45)}
 .dot{width:7px;height:7px;border-radius:50%;background:#83ead4;box-shadow:0 0 11px #83ead4}
 .stage{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(187,157,255,.25);border-radius:13px;background:#0a0817;box-shadow:0 28px 95px rgba(0,0,0,.62),0 0 52px rgba(117,76,223,.12)}
 canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}
@@ -21,19 +24,25 @@ canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}
 .foot .keys{display:flex;gap:14px;flex-wrap:wrap}
 kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:4px;color:#e0dbea;font:10px "DM Mono",monospace}
 .touch-controls{display:none}
+.touch-controls.mode-touch{display:grid;grid-template-columns:minmax(132px,.85fr) minmax(0,1.15fr);gap:8px;margin-top:9px;padding:8px;border:1px solid rgba(187,157,255,.18);border-radius:10px;background:rgba(16,14,34,.76)}
 .mobile-shop{display:none}
+.mobile-shop.mode-touch{display:block}
 .mobile-shop[hidden]{display:none!important}
 .mobile-menu{display:none}
+.mobile-menu.mode-touch{display:block}
 .mobile-menu[hidden]{display:none!important}
 .touch-controls[hidden]{display:none}
 .touch-controls button{min-height:44px;border:1px solid rgba(187,157,255,.32);border-radius:8px;background:rgba(31,25,54,.92);color:#e8e0f5;font:600 12px "DM Mono",monospace;touch-action:none;user-select:none;-webkit-user-select:none}
 .touch-controls button:active,.touch-controls button.pressed{background:rgba(108,81,158,.8);border-color:#b99bff}
+body.touch-layout{display:block;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
+body.touch-layout .shell{margin:0 auto}
 @media(max-width:680px),(pointer:coarse){
   body{display:block;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
   .shell{width:100%;padding:8px max(8px,env(safe-area-inset-left))}
   .stage{border-radius:8px}
   .topline{height:28px;font-size:8px}
-  .touch-controls{display:grid;grid-template-columns:minmax(132px,.85fr) minmax(0,1.15fr);gap:8px;margin-top:9px;padding:8px;border:1px solid rgba(187,157,255,.18);border-radius:10px;background:rgba(16,14,34,.76)}
+  .topline .signal{display:none}
+  .touch-controls.mode-touch{grid-template-columns:minmax(132px,.85fr) minmax(0,1.15fr)}
   .touch-pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);gap:4px;justify-content:center;align-content:center}
   .touch-pad [data-key="w"]{grid-column:2;grid-row:1}
   .touch-pad [data-key="a"]{grid-column:1;grid-row:2}
@@ -58,7 +67,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
 </head>
 <body>
 <main class="shell">
-  <div class="topline"><span>NULLSPACE // ELEVEN LEVELS</span><span class="signal"><i class="dot"></i> SIGNAL STABLE</span></div>
+  <div class="topline"><span>NULLSPACE // ELEVEN LEVELS</span><div class="topline-right"><span class="signal"><i class="dot"></i> SIGNAL STABLE</span><button id="controlModeToggle" class="mode-toggle" type="button" aria-label="Switch input mode"></button></div></div>
   <section class="stage" aria-label="Game screen">
     <canvas id="game" width="960" height="600" tabindex="0" aria-label="Help fro the void game canvas"></canvas>
   </section>
@@ -88,7 +97,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
   </div>
   <footer class="foot">
     <span>AN ORIGINAL LITTLE NIGHTMARE ABOUT MAKING ROOM</span>
-    <span class="keys"><span><kbd>WASD</kbd> MOVE</span><span><kbd>Z</kbd> ATTACK</span><span><kbd>X</kbd> DASH</span><span><kbd>TAB</kbd> TARGET</span><span><kbd>1–9,0,Q,E</kbd> SHOP</span><span><kbd>1–4</kbd> COMMANDS</span><span><kbd>M</kbd> MUTE</span><span><kbd>P</kbd> PAUSE</span></span>
+    <span class="keys" id="controlHints"></span>
   </footer>
 </main>
 <script>
@@ -101,6 +110,8 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
   const mobileShop = document.getElementById("mobileShop");
   const mobileShopGrid = document.getElementById("mobileShopGrid");
   const mobileShopBegin = document.getElementById("mobileShopBegin");
+  const controlModeToggle = document.getElementById("controlModeToggle");
+  const controlHints = document.getElementById("controlHints");
   const ctx = canvas.getContext("2d");
   const W = 960, H = 600;
   const arena = { x: 82, y: 198, w: 796, h: 342 };
@@ -108,6 +119,11 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
   const rand = (a,b) => a + Math.random() * (b-a);
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
   const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+  const coarsePointer=typeof window.matchMedia==="function"&&window.matchMedia("(pointer: coarse)").matches;
+  const touchCapable=typeof navigator!=="undefined"&&(Number(navigator.maxTouchPoints)>0||navigator.userAgentData&&navigator.userAgentData.mobile===true);
+  const detectedControlMode=touchCapable||coarsePointer?"touch":"keyboard";
+  const savedControlMode=localStorage.getItem("void-controls");
+  const initialControlMode=savedControlMode==="touch"||savedControlMode==="keyboard"?savedControlMode:detectedControlMode;
   const stageNames=["ECHO SHALLOWS","FRACTURE GARDEN","HEART OF THE VOID","GLASS CURRENT","MOURNING REACH","THE DROWNED ARCHIVE","WOUND CHOIR","STARLESS MARKET","BLUE EMBER","LAST SHORE","QUIET MERIDIAN"];
   const stagePalettes=[
     {center:"#21183b",mid:"#100d22",edge:"#090817",grid:"rgba(178,150,255,.035)",accent:"#b59aff"},
@@ -130,7 +146,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
     needle:{hp:36,fire:1.75,color:"#91e4d3",bar:"#83ead4",label:"#b8fff0"}
   };
   const game = {
-    screen:"title", phase:0, elapsed:0, phaseTime:0, spawnTime:0, shake:0,
+    screen:"title", phase:0, controlMode:initialControlMode, elapsed:0, phaseTime:0, spawnTime:0, shake:0,
     turn:"player", turnMode:"command", turnNo:0, turnTimer:0, warningTimer:0,
     lockX:W*.5, lockY:arena.y+arena.h-48, turnOpening:true,
     flash:0, score:0, best:Number(localStorage.getItem("void-best") || 0),
@@ -144,6 +160,24 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
     banner:0, last:0, phaseBanner:stageNames[0]
   };
   let mobileShopSignature="";
+  function syncControlModeUI(){
+    const touch=game.controlMode==="touch";
+    document.body.classList.toggle("touch-layout",touch);
+    if(touchControls)touchControls.classList.toggle("mode-touch",touch);
+    if(mobileShop)mobileShop.classList.toggle("mode-touch",touch);
+    if(mobileMenu)mobileMenu.classList.toggle("mode-touch",touch);
+    if(controlModeToggle){
+      controlModeToggle.textContent=touch?"KEYBOARD CONTROLS":"TOUCH CONTROLS";
+      controlModeToggle.setAttribute("aria-label",`Switch to ${touch?"keyboard":"touch"} controls`);
+      controlModeToggle.setAttribute("aria-pressed",String(touch));
+    }
+    if(controlHints)controlHints.textContent=touch?"TOUCH PAD MOVE // HOLD DASH // TAP ATTACK, ACT, ITEM, MERCY":"WASD MOVE // Z ATTACK // X DASH // TAB TARGET // 1–4 COMMANDS // 1–9,0,Q,E SHOP // M MUTE // P PAUSE";
+  }
+  function setControlMode(mode){
+    if(mode!=="touch"&&mode!=="keyboard")return;
+    game.controlMode=mode;keys.clear();game.player.vx=0;game.player.vy=0;mobileShopSignature="";
+    localStorage.setItem("void-controls",mode);syncControlModeUI();syncTouchControls();
+  }
   for(let i=0;i<115;i++) game.stars.push({x:rand(0,W),y:rand(0,H),r:rand(.4,1.8),tw:rand(0,7),spd:rand(.15,.8)});
   const musicProfiles={
     title:{id:"title",notes:[130.81,164.81,196,164.81,110,146.83],interval:.62,wave:"sine",gain:.045},
@@ -776,7 +810,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
     ctx.fillStyle="#9f78cf";ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,r=i%2?32:47;const x=Math.cos(a)*r,y=Math.sin(a)*r;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.fill();
     ctx.fillStyle="#f5d6ff";ctx.beginPath();ctx.arc(0,4,4,0,Math.PI*2);ctx.fill();ctx.restore();
     button("ENTER THE QUIET  ↗",413,true);
-    text("MOVE WASD    ATTACK Z    DASH X    TARGET TAB    COMMANDS 1–4",W/2,481,11,"#a7a0b7","center","DM Mono");
+    text(game.controlMode==="touch"?"TOUCH PAD MOVE    HOLD DASH    TAP COMMANDS":"MOVE WASD    ATTACK Z    DASH X    TARGET TAB",W/2,481,11,"#a7a0b7","center","DM Mono");
     text("Acts build resonance. Mercy opens after Level 01.",W/2,503,10,"#8d83a2","center","DM Mono");
     text(`PERSONAL BEST  ${String(game.best).padStart(4,"0")}`,W/2,532,10,"#77718b","center","DM Mono");
     text("A GAME FOR ANYONE WHO HAS EVER FELT LIKE TOO MUCH",W/2,570,9,"#625d72","center","DM Mono");
@@ -797,7 +831,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
     text("THE WAYFARER'S SHOP",W/2,67,26,"#eadcff");
     text(`${levelLabel(game.phase)}  //  ${stageNames[game.phase]}`,W/2,101,9,stagePalettes[game.phase].accent,"center","DM Mono");
     text(`ECHOES  ${game.currency}`,W/2,130,12,"#f1c0ff","center","DM Mono");
-    const viewportWidth=canvas.getBoundingClientRect().width,compact=viewportWidth>0&&viewportWidth<W*.68;
+    const compact=game.controlMode==="touch";
     if(compact){
       text("TAP AN ITEM BELOW TO PURCHASE",W/2,285,22,"#c9bfd8","center","DM Mono");
       button("BEGIN BATTLE",452,true);
@@ -838,15 +872,15 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
   }
   function syncTouchControls(){
     if(!touchControls)return;
-    const viewportWidth=canvas.getBoundingClientRect().width,coarse=typeof window.matchMedia==="function"&&window.matchMedia("(pointer: coarse)").matches,mobile=viewportWidth>0&&viewportWidth<W*.68||coarse;
-    touchControls.hidden=!mobile||game.screen!=="play"&&game.screen!=="pause";
+    const touch=game.controlMode==="touch";
+    touchControls.hidden=!touch||game.screen!=="play"&&game.screen!=="pause";
     if(mobileMenu){
       const menuScreen=["title","story","win","over"].includes(game.screen);
-      mobileMenu.hidden=!mobile||!menuScreen;
+      mobileMenu.hidden=!touch||!menuScreen;
       if(mobileMenuAction)mobileMenuAction.textContent=game.screen==="title"?"START GAME":game.screen==="story"?"CONTINUE":game.screen==="win"?"PLAY AGAIN":"RETRY";
     }
     if(mobileShop){
-      mobileShop.hidden=game.screen!=="shop"||viewportWidth<=0||viewportWidth>=W*.68;
+      mobileShop.hidden=game.screen!=="shop"||!touch;
       if(!mobileShop.hidden)renderMobileShop();
     }
     const commands=touchControls.querySelectorAll(".touch-command");
@@ -884,7 +918,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
     if(game.screen==="title"){begin();return}
     if(game.screen==="story"){advanceStory();return}
     if(game.screen==="shop"){
-      const compact=canvas.getBoundingClientRect().width>0&&canvas.getBoundingClientRect().width<W*.68;
+      const compact=game.controlMode==="touch";
       const columns=3,gap=12,left=28,top=145,rowPitch=66,w=(W-left*2-gap*(columns-1))/columns,buttonY=compact?452:430;
       if(pos.y>=buttonY&&pos.y<=buttonY+42){startBattle();return}
       if(!compact&&pos.x>=left&&pos.x<=W-left&&pos.y>=top&&pos.y<top+rowPitch*Math.ceil(shopCatalog.length/columns)){
@@ -929,6 +963,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
   window.addEventListener("blur",()=>keys.clear());
   canvas.addEventListener("pointermove",e=>{game.pointer=pointerPos(e);game.pointer.active=true});
   canvas.addEventListener("pointerdown",click);
+  if(controlModeToggle)controlModeToggle.addEventListener("click",()=>setControlMode(game.controlMode==="touch"?"keyboard":"touch"));
   if(mobileShopBegin)mobileShopBegin.addEventListener("click",()=>{soundUnlock();startBattle()});
   if(mobileMenuAction)mobileMenuAction.addEventListener("click",()=>{
     soundUnlock();
@@ -958,6 +993,7 @@ kbd{display:inline-block;padding:3px 6px;border:1px solid #47415e;border-radius:
     }
   }
   window.addEventListener("storage",e=>{if(e.key==="void-best")game.best=Number(e.newValue||0)});
+  syncControlModeUI();
   requestAnimationFrame(frame);
 })();
 </script>

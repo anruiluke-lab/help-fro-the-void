@@ -9,8 +9,12 @@ PLAY
 Open index.html in a modern desktop browser (Edge, Chrome, or Firefox), then
 press Enter or click the title screen. The campaign has 11 distinct levels,
 each with its own name, arena palette, story scene, enemy formation, and shop.
-The layout responds to narrow screens, and touch controls appear on phones and
-other touch devices.
+Before the title screen appears, the game detects touch-first devices from
+browser touch-point and primary-pointer capabilities and selects matching
+control guidance. Use the visible control-mode button at the top of the game
+to switch between touch and keyboard controls, including on hybrid devices;
+your choice is remembered in that browser. The layout responds to narrow
+screens, and touch controls appear whenever touch mode is selected.
 
 STORY AND SHOP
 --------------
@@ -48,7 +52,7 @@ Mouse/touch         Start, select a command/shop item, or attack in the arena
 Enter / Space       Continue story, start the next battle, or confirm an ending
 M                   Mute / unmute synthesized music and sound cues
 
-On touch devices, use the on-screen directional pad to move, hold DASH while
+In touch mode, use the on-screen directional pad to move, hold DASH while
 moving to dodge, and tap the Attack, Act, Item, or Mercy buttons. Act buttons
 switch to Listen, Ground, Boundary, and Back while choosing an Act.
 
