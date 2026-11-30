@@ -68,13 +68,17 @@ after being defeated or cleared by a boss phase transition.
 
 The three boss phases retain distinct attack sets. Phase 2 includes one falling
 rain wave and basic vertical/horizontal lasers; Phase 3 includes a two-wave rain
-and denser laser variants. Across the 11 fights, later encounters add leading
-volleys, fans, radial rings, homing and bouncing shots, delayed rift mines,
-safe-gap lane walls, moving arena boundaries, sweeping/cross lasers, and
-sequential full-arena blue/orange laser grids. Blue grids damage movement, so
-hold still in a safe lane; orange grids damage stillness, so keep moving between
-the warned lanes. Combined patterns give time to switch rules. Other blue attacks hurt
-if you move during the attack window, so hold still to evade them. Orange
+and denser laser variants. Lasers now pulse more frequently as phases and levels
+advance, with new rotating beams and multi-angle fans; the next pulse waits for
+active beams and combined sequences to clear. Across the 11 fights, later
+encounters add leading volleys, fans, radial rings, homing and bouncing shots,
+delayed rift mines, safe-gap lane walls, sweeping/cross lasers, and sequential
+full-arena blue/orange laser grids. Arena reshapes are announced before they
+temporarily become narrow, wide/low, tall/thin, or shift left/right; the
+movement bounds match the visible shape. Blue grids damage movement, so hold
+still in a safe lane; orange grids damage stillness, so keep moving between the
+warned lanes. Combined patterns give time to switch rules. Other blue attacks
+hurt if you move during the attack window, so hold still to evade them. Orange
 attacks hurt if you stay still, so keep moving to evade them. Color and warning
 labels state the rule before the strike; the shapes and art are original. After
 each turn, incoming shots clear and commands unlock again.

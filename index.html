@@ -153,7 +153,7 @@ body.touch-layout .shell{margin:0 auto}
     turn:"player", turnMode:"command", turnNo:0, turnTimer:0, warningTimer:0,
     lockX:W*.5, lockY:arena.y+arena.h-48, turnOpening:true,
     flash:0, score:0, best:Number(localStorage.getItem("void-best") || 0),
-    bullets:[], shots:[], beams:[], mines:[], laneWall:null, arenaSqueeze:null, comboTimer:0, comboRule:"", enemies:[], particles:[], stars:[], audio:null, muted:false,
+    bullets:[], shots:[], beams:[], mines:[], laneWall:null, arenaSqueeze:null, comboTimer:0, comboRule:"", laserPulseTimer:0, laserPulseIndex:0, enemies:[], particles:[], stars:[], audio:null, muted:false,
     resonance:0, item:1, currency:40, weaponBonus:0, guard:0, graceBonus:0, shopOwned:{nightglass:false,starcleaver:false,heart:false,quickstep:false,guard:false,echoPearl:false,veilLining:false,orbitCasing:false,riftTalisman:false,duskCape:false,mendingDraught:false},
     submenu:"", commandCd:0, notice:"", noticeTime:0, ending:"fight", storyIndex:0,
     stageWaves:Array(11).fill(false), rainSecondTimer:0, nextEnemyId:1, lastCombatCue:-1, targetId:"boss", ruleHint:"", ruleColor:"#dfd2f3", ruleTime:0,
@@ -278,7 +278,7 @@ body.touch-layout .shell{margin:0 auto}
     game.lastCombatCue=game.elapsed;playCue(name);
   }
   function reset(){
-    keys.clear();mobileShopSignature="";game.last=0;game.screen="story";game.level=0;game.phase=0;game.storyIndex=0;game.elapsed=0;game.phaseTime=0;game.spawnTime=.6;game.bullets=[];game.shots=[];game.beams=[];game.mines=[];game.laneWall=null;game.arenaSqueeze=null;game.comboTimer=0;game.comboRule="";game.enemies=[];game.particles=[];game.shake=0;game.flash=0;game.score=0;game.banner=2.4;game.phaseBanner=stageNames[0];game.boss.x=W*.5;game.boss.y=112;game.boss.hp=140;game.boss.maxHp=140;game.boss.t=0;game.boss.calmTime=0;game.boss.vx=0;game.boss.vy=0;game.resonance=0;game.item=1;game.currency=40;game.weaponBonus=0;game.guard=0;game.graceBonus=0;game.shopOwned={nightglass:false,starcleaver:false,heart:false,quickstep:false,guard:false,echoPearl:false,veilLining:false,orbitCasing:false,riftTalisman:false,duskCape:false,mendingDraught:false};game.submenu="";game.commandCd=0;game.ending="fight";game.turn="player";game.turnMode="command";game.turnNo=0;game.turnTimer=0;game.warningTimer=0;game.turnOpening=true;game.stageWaves=Array(stageNames.length).fill(false);game.rainSecondTimer=0;game.nextEnemyId=1;game.lastCombatCue=-1;game.targetId="boss";game.ruleHint="";game.ruleColor="#dfd2f3";game.ruleTime=0;game.notice="";game.noticeTime=0;
+    keys.clear();mobileShopSignature="";game.last=0;game.screen="story";game.level=0;game.phase=0;game.storyIndex=0;game.elapsed=0;game.phaseTime=0;game.spawnTime=.6;game.bullets=[];game.shots=[];game.beams=[];game.mines=[];game.laneWall=null;game.arenaSqueeze=null;game.comboTimer=0;game.comboRule="";game.laserPulseTimer=0;game.laserPulseIndex=0;game.enemies=[];game.particles=[];game.shake=0;game.flash=0;game.score=0;game.banner=2.4;game.phaseBanner=stageNames[0];game.boss.x=W*.5;game.boss.y=112;game.boss.hp=140;game.boss.maxHp=140;game.boss.t=0;game.boss.calmTime=0;game.boss.vx=0;game.boss.vy=0;game.resonance=0;game.item=1;game.currency=40;game.weaponBonus=0;game.guard=0;game.graceBonus=0;game.shopOwned={nightglass:false,starcleaver:false,heart:false,quickstep:false,guard:false,echoPearl:false,veilLining:false,orbitCasing:false,riftTalisman:false,duskCape:false,mendingDraught:false};game.submenu="";game.commandCd=0;game.ending="fight";game.turn="player";game.turnMode="command";game.turnNo=0;game.turnTimer=0;game.warningTimer=0;game.turnOpening=true;game.stageWaves=Array(stageNames.length).fill(false);game.rainSecondTimer=0;game.nextEnemyId=1;game.lastCombatCue=-1;game.targetId="boss";game.ruleHint="";game.ruleColor="#dfd2f3";game.ruleTime=0;game.notice="";game.noticeTime=0;
     Object.assign(game.player,{x:W*.5,y:arena.y+arena.h-48,hp:100,maxHp:100,invuln:0,dash:0,dashCd:0,dashCooldown:.8,shotCd:0,vx:0,vy:0});
     playCue("story");
   }
@@ -364,7 +364,7 @@ body.touch-layout .shell{margin:0 auto}
     }
   }
   function beginBossTurn(message="THE VOID IS WINDING UP — MOVE!"){
-    game.submenu="";game.turn="boss";game.turnMode="warning";game.turnNo++;game.turnTimer=5.4+Math.min(game.phase,2)*.45+Math.min(game.level,10)*.06;game.warningTimer=.9;game.phaseTime=0;game.spawnTime=.24;game.rainSecondTimer=0;game.turnOpening=true;
+    game.submenu="";game.turn="boss";game.turnMode="warning";game.turnNo++;game.turnTimer=5.4+Math.min(game.phase,2)*.45+Math.min(game.level,10)*.06;game.warningTimer=.9;game.phaseTime=0;game.spawnTime=.24;game.rainSecondTimer=0;game.laserPulseTimer=.45;game.turnOpening=true;
     game.lockX=clamp(game.player.x+game.player.vx*.48,arena.x+24,arena.x+arena.w-24);
     game.lockY=clamp(game.player.y+game.player.vy*.48,arena.y+24,arena.y+arena.h-24);
     if(!game.stageWaves[game.level]){
@@ -389,7 +389,7 @@ body.touch-layout .shell{margin:0 auto}
   }
   function endBossTurn(){
     if(game.screen!=="play")return;
-    game.turn="player";game.turnMode="command";game.turnTimer=0;game.warningTimer=0;game.bullets=[];game.beams=[];game.mines=[];game.laneWall=null;game.arenaSqueeze=null;game.comboTimer=0;game.rainSecondTimer=0;game.commandCd=0;game.submenu="";
+    game.turn="player";game.turnMode="command";game.turnTimer=0;game.warningTimer=0;game.bullets=[];game.beams=[];game.mines=[];game.laneWall=null;game.arenaSqueeze=null;game.comboTimer=0;game.laserPulseTimer=0;game.rainSecondTimer=0;game.commandCd=0;game.submenu="";
     notice("YOUR TURN // choose one command.",2);beep(430,.14,"sine",.055);
   }
   function combatTarget(){
@@ -483,12 +483,22 @@ body.touch-layout .shell{margin:0 auto}
     }
   }
   function setRuleHint(message,color="#dfd2f3"){game.ruleHint=message;game.ruleColor=color;game.ruleTime=2.8}
+  function laserPulseInterval(){
+    const base=game.phase===0?2.55:game.phase===1?2.05:1.7;
+    return Math.max(1.35,base-Math.min(10,game.level)*.055);
+  }
+  function rotatingLaserLine(angle){
+    const cx=arena.x+arena.w/2,cy=arena.y+arena.h/2,dx=Math.cos(angle),dy=Math.sin(angle);
+    const half=Math.min(arena.w/2/Math.max(.0001,Math.abs(dx)),arena.h/2/Math.max(.0001,Math.abs(dy)));
+    return{x1:cx-dx*half,y1:cy-dy*half,x2:cx+dx*half,y2:cy+dy*half};
+  }
   function spawnLaser(axis,target,rule,color){
     const a=arena;
     let x1,y1,x2,y2;
     if(axis==="vertical"){x1=x2=clamp(target.x,a.x+18,a.x+a.w-18);y1=a.y;y2=a.y+a.h}
     else {y1=y2=clamp(target.y,a.y+18,a.y+a.h-18);x1=a.x;x2=a.x+a.w}
     game.beams.push({axis,x1,y1,x2,y2,rule,color,warning:.72,active:.5,width:22,hit:false});
+    game.laserPulseTimer=laserPulseInterval();
     playCombatCue("laserCharge");
     setRuleHint(rule==="moving"?"BLUE CURRENT // MOVE = HIT. HOLD STILL.":"ORANGE ANCHOR // STILL = HIT. KEEP MOVING.",rule==="moving"?"#69c4ff":"#ffad62");
   }
@@ -509,6 +519,39 @@ body.touch-layout .shell{margin:0 auto}
     spawnLaser("vertical",{x:arena.x+arena.w*.35},rule,color);
     spawnLaser("horizontal",{y:arena.y+arena.h*.62},rule,color);
   }
+  function spawnRotatingLaser(rule,color,angle=Math.PI/4,speed=1.05){
+    const line=rotatingLaserLine(angle);
+    game.beams.push({axis:"rotating",...line,rule,color,warning:.88,active:1.65,width:18,hit:false,angle,rotationSpeed:speed});
+    game.laserPulseTimer=laserPulseInterval();playCombatCue("laserCharge");
+    setRuleHint(rule==="moving"?"ROTATING BLUE // MOVE = HIT. HOLD STILL.":"ROTATING ORANGE // STILL = HIT. KEEP MOVING.",color);
+  }
+  function spawnLaserFan(count,rule,color,offset=0){
+    for(let i=0;i<count;i++){
+      const angle=offset+(i-(count-1)/2)*.34,line=rotatingLaserLine(angle);
+      game.beams.push({axis:"rotating",...line,rule,color,warning:.88,active:1.25,width:16,hit:false,angle,rotationSpeed:i%2?-.18:.18});
+    }
+    game.laserPulseTimer=laserPulseInterval();playCombatCue("laserCharge");
+    setRuleHint(rule==="moving"?"VOID FAN // BLUE: MOVE = HIT. HOLD STILL.":"VOID FAN // ORANGE: STILL = HIT. KEEP MOVING.",color);
+  }
+  function spawnScheduledLaser(){
+    const index=game.laserPulseIndex++,variant=(index+game.level+game.phase)%4,blue=(index+game.level)%2===0;
+    const rule=blue?"moving":"still",color=blue?"#69c4ff":"#ffad62";
+    if(game.phase===0){
+      const axis=blue?"vertical":"horizontal",position=axis==="vertical"?{x:clamp(game.player.x+game.player.vx*.2,arena.x+30,arena.x+arena.w-30)}:{y:clamp(game.player.y+game.player.vy*.2,arena.y+30,arena.y+arena.h-30)};
+      if(game.level>=3)spawnSweepLaser(axis,axis==="vertical"?arena.x+35:arena.y+30,axis==="vertical"?arena.x+arena.w-35:arena.y+arena.h-30,rule,color);
+      else spawnLaser(axis,position,rule,color);
+    }else if(game.phase===1){
+      if(game.level>=3&&variant===3)spawnCombinedLaserSequence();
+      else if(variant===0)spawnLaserGrid("vertical","moving","#69c4ff",game.level>=7?4:3);
+      else if(variant===1)spawnLaserGrid("horizontal","still","#ffad62",game.level>=7?4:3);
+      else if(blue)spawnSweepLaser("vertical",arena.x+35,arena.x+arena.w-35,rule,color);
+      else spawnSweepLaser("horizontal",arena.y+30,arena.y+arena.h-30,rule,color);
+    }else if(variant===0)spawnRotatingLaser(rule,color,Math.PI/4+index*.17,1.1);
+    else if(variant===1)spawnLaserFan(3,rule,color,index*.12);
+    else if(variant===2){spawnCrossLasers("moving","#69c4ff");if(game.level>=3){game.comboTimer=1.45;game.comboRule="orange";setRuleHint("CROSS CURRENT, THEN ORANGE LANES // HOLD, THEN MOVE.","#c5b2ff")}}
+    else if(blue)spawnLaserGrid("vertical","moving","#69c4ff",game.level>=6?4:3);
+    else spawnLaserGrid("horizontal","still","#ffad62",game.level>=6?4:3);
+  }
   function spawnLaneWall(axis,count,speed){
     const gap=Math.floor(rand(1,count-1));
     game.laneWall={axis,count,gap,speed,warning:.78};
@@ -524,9 +567,10 @@ body.touch-layout .shell{margin:0 auto}
       spawnMine(game.player.x+Math.cos(angle)*(110+i%2*28),game.player.y+Math.sin(angle)*(85+i%2*22),1.25+i*.08);
     }
   }
-  function spawnArenaSqueeze(){
-    game.arenaSqueeze={warning:.9,elapsed:0,duration:1.8,maxInset:66};
-    setRuleHint("RIFT TIDE // THE ARENA WILL NARROW. MOVE INWARD.","#c4a4ff");
+  function spawnArenaSqueeze(shape="squeeze"){
+    const labels={squeeze:"NARROW",wide:"WIDE/LOW",tall:"TALL/THIN",left:"LEFT SHIFT",right:"RIGHT SHIFT"};
+    game.arenaSqueeze={shape,warning:.9,elapsed:0,duration:1.8,maxInset:66};
+    setRuleHint(`RIFT TIDE // ARENA WILL SHIFT: ${labels[shape]||"RESHAPE"}.`,"#c4a4ff");
   }
   function spawnCombinedLaserSequence(){
     spawnLaserGrid("vertical","moving","#69c4ff",3);
@@ -552,10 +596,16 @@ body.touch-layout .shell{margin:0 auto}
       burst(mine.x,mine.y,"#d2a8ff",10);game.mines.splice(i,1);
     }
   }
-  function arenaInset(){
-    const squeeze=game.arenaSqueeze;
-    if(!squeeze||squeeze.warning>0)return 0;
-    return squeeze.maxInset*Math.sin(Math.PI*clamp(squeeze.elapsed/squeeze.duration,0,1));
+  function arenaGeometry(preview=false){
+    const form=game.arenaSqueeze;
+    if(!form)return{x:arena.x,y:arena.y,w:arena.w,h:arena.h};
+    const progress=form.warning>0?(preview?1:0):1-clamp(form.elapsed/form.duration,0,1);
+    const inset=form.maxInset*progress;
+    if(form.shape==="wide")return{x:arena.x,y:arena.y+inset*.8,w:arena.w,h:arena.h-inset*1.6};
+    if(form.shape==="tall")return{x:arena.x+inset*1.25,y:arena.y,w:arena.w-inset*2.5,h:arena.h};
+    if(form.shape==="left")return{x:arena.x+inset,y:arena.y,w:arena.w-inset,h:arena.h};
+    if(form.shape==="right")return{x:arena.x,y:arena.y,w:arena.w-inset,h:arena.h};
+    return{x:arena.x+inset,y:arena.y+inset*.65,w:arena.w-inset*2,h:arena.h-inset*1.3};
   }
   function distanceToSegment(px,py,x1,y1,x2,y2){
     const dx=x2-x1,dy=y2-y1,length=dx*dx+dy*dy;
@@ -575,7 +625,9 @@ body.touch-layout .shell{margin:0 auto}
         if(beam.warning===0)playCombatCue("laserFire");
       }
       else{
-        if(beam.sweepFrom!==undefined){
+        if(beam.rotationSpeed!==undefined){
+          beam.angle+=beam.rotationSpeed*dt;Object.assign(beam,rotatingLaserLine(beam.angle));
+        }else if(beam.sweepFrom!==undefined){
           beam.sweepElapsed+=dt;
           const ratio=clamp(beam.sweepElapsed/1.2,0,1),position=beam.sweepFrom+(beam.sweepTo-beam.sweepFrom)*ratio;
           if(beam.axis==="vertical")beam.x1=beam.x2=position;
@@ -617,6 +669,7 @@ body.touch-layout .shell{margin:0 auto}
     const b=game.boss,p=game.player;b.t+=dt;
     b.x=W*.5+Math.sin(game.elapsed*.58)*210;b.y=112+Math.sin(game.elapsed*1.35)*13;b.vx=Math.cos(game.elapsed*.58)*210*.58;b.vy=Math.cos(game.elapsed*1.35)*13*1.35;
     if(game.turn==="boss"&&game.turnMode==="attack"){
+      if(game.laserPulseTimer>0)game.laserPulseTimer=Math.max(0,game.laserPulseTimer-dt);
       if(game.comboTimer>0){game.comboTimer-=dt;if(game.comboTimer<=0){if(game.comboRule==="orange")spawnLaserGrid("horizontal","still","#ffad62",3);game.comboRule="";game.comboTimer=0}}
       updateLaneWall(dt);updateMines(dt);
       if(game.arenaSqueeze){const squeeze=game.arenaSqueeze;if(squeeze.warning>0)squeeze.warning=Math.max(0,squeeze.warning-dt);else{squeeze.elapsed+=dt;if(squeeze.elapsed>=squeeze.duration)game.arenaSqueeze=null}}
@@ -668,7 +721,7 @@ body.touch-layout .shell{margin:0 auto}
             else if(mode===1){radial(20+Math.min(8,extraLevel*2),190*difficulty,t*.55,"#cc9aff",5);if(extraLevel>=2)spawnMineField(2+Math.min(3,Math.floor(extraLevel/3)));game.spawnTime=.95}
             else if(mode===2){const count=8+Math.min(4,Math.floor(extraLevel/2));spawnRainWave(count,210*difficulty);game.rainSecondTimer=.28;game.spawnTime=.92}
             else if(mode===3){const count=3+Math.min(4,Math.floor(extraLevel/2));for(let i=0;i<count;i++){const offset=(i-(count-1)/2)*.18,a=Math.atan2(p.y-b.y,p.x-b.x)+offset;spawnBullet(b.x,b.y+16,a,320*difficulty,5,"#ffc778",0,.75)}if(extraLevel>=2){spawnLaser("horizontal",{x:p.x,y:clamp(p.y+p.vy*.25,arena.y+20,arena.y+arena.h-20)},"still","#ffad62");spawnLaneWall("horizontal",6+Math.min(2,Math.floor(extraLevel/4)),205+extraLevel*4)}}
-            else if(mode===4){const target={x:clamp(p.x+p.vx*.55,arena.x+20,arena.x+arena.w-20),y:clamp(p.y+p.vy*.55,arena.y+20,arena.y+arena.h-20)};setRuleHint("ORANGE ANCHOR // STILL = HIT. KEEP MOVING.","#ffad62");aimedSpread(3+Math.min(4,Math.floor(extraLevel/2)),.34,250*difficulty,"#ffad62",target,0,null,"still");if(extraLevel>=4)spawnArenaSqueeze();game.spawnTime=.72}
+            else if(mode===4){const target={x:clamp(p.x+p.vx*.55,arena.x+20,arena.x+arena.w-20),y:clamp(p.y+p.vy*.55,arena.y+20,arena.y+arena.h-20)};setRuleHint("ORANGE ANCHOR // STILL = HIT. KEEP MOVING.","#ffad62");aimedSpread(3+Math.min(4,Math.floor(extraLevel/2)),.34,250*difficulty,"#ffad62",target,0,null,"still");if(extraLevel>=4){const shapes=["squeeze","wide","tall","left","right"];spawnArenaSqueeze(shapes[extraLevel%shapes.length])}game.spawnTime=.72}
             else if(mode===5){const target={x:clamp(p.x+p.vx*.35,arena.x+20,arena.x+arena.w-20),y:p.y};if(extraLevel>=2)spawnSweepLaser("vertical",arena.x+45,arena.x+arena.w-45,"moving","#69c4ff");else spawnLaser("vertical",target,"moving","#69c4ff");if(extraLevel>=4)spawnLaserGrid("vertical","moving","#69c4ff",2);game.spawnTime=.72}
             else if(mode===6){const target={x:p.x,y:clamp(p.y+p.vy*.35,arena.y+20,arena.y+arena.h-20)};if(extraLevel>=2)spawnSweepLaser("horizontal",arena.y+35,arena.y+arena.h-35,"still","#ffad62");else spawnLaser("horizontal",target,"still","#ffad62");if(extraLevel>=6)spawnLaserGrid("horizontal","still","#ffad62",2);game.spawnTime=.72}
             else if(extraLevel>=3){spawnCrossLasers("moving","#69c4ff");game.comboTimer=1.45;game.comboRule="orange";setRuleHint("CROSS CURRENT, THEN ORANGE LANES // HOLD, THEN MOVE.","#c5b2ff");game.spawnTime=1.4}
@@ -692,6 +745,7 @@ body.touch-layout .shell{margin:0 auto}
           }
         }
       }
+      if(game.turnMode==="attack"&&game.turnTimer>0&&game.laserPulseTimer<=0&&!game.beams.length&&game.comboTimer<=0)spawnScheduledLaser();
     }
     for(let i=game.bullets.length-1;i>=0;i--){
       const q=game.bullets[i];
@@ -739,9 +793,9 @@ body.touch-layout .shell{margin:0 auto}
     p.dash=Math.max(0,p.dash-dt);p.dashCd=Math.max(0,p.dashCd-dt);p.invuln=Math.max(0,p.invuln-dt);p.shotCd=Math.max(0,p.shotCd-dt);
     const speed=p.dash>0?570:245,oldX=p.x,oldY=p.y;
     if(p.dash>0)p.invuln=Math.max(p.invuln,.18);
-    const inset=arenaInset();
-    p.x=clamp(p.x+dx*speed*dt,arena.x+p.r+7+inset,arena.x+arena.w-p.r-7-inset);
-    p.y=clamp(p.y+dy*speed*dt,arena.y+p.r+7+inset,arena.y+arena.h-p.r-7-inset);
+    const bounds=arenaGeometry();
+    p.x=clamp(p.x+dx*speed*dt,bounds.x+p.r+7,bounds.x+bounds.w-p.r-7);
+    p.y=clamp(p.y+dy*speed*dt,bounds.y+p.r+7,bounds.y+bounds.h-p.r-7);
     p.vx=dt>0?(p.x-oldX)/dt:0;p.vy=dt>0?(p.y-oldY)/dt:0;
   }
   function update(dt){
@@ -861,10 +915,10 @@ body.touch-layout .shell{margin:0 auto}
     const glows=["rgba(117,79,186,.075)","rgba(70,137,192,.085)","rgba(181,101,63,.08)","rgba(75,193,178,.08)","rgba(193,83,129,.08)"];
     const v=ctx.createRadialGradient(a.x+a.w/2,a.y+a.h/2,10,a.x+a.w/2,a.y+a.h/2,a.w*.7);v.addColorStop(0,glows[game.level%glows.length]);v.addColorStop(1,"rgba(4,3,11,.17)");ctx.fillStyle=v;ctx.fillRect(a.x,a.y,a.w,a.h);
     if(game.arenaSqueeze){
-      const squeeze=game.arenaSqueeze,inset=squeeze.warning>0?squeeze.maxInset:arenaInset();
-      ctx.strokeStyle=squeeze.warning>0?"rgba(205,163,255,.62)":"rgba(205,163,255,.82)";ctx.lineWidth=2;ctx.setLineDash(squeeze.warning>0?[8,7]:[]);
-      ctx.strokeRect(a.x+inset,a.y+inset,a.w-inset*2,a.h-inset*2);ctx.setLineDash([]);
-      text(squeeze.warning>0?"RIFT TIDE // INWARD":"RIFT TIDE // NARROW",W/2,a.y+inset+14,8,"#d4b8ff","center","DM Mono");
+      const form=game.arenaSqueeze,shape=arenaGeometry(form.warning>0),labels={squeeze:"NARROW",wide:"WIDE/LOW",tall:"TALL/THIN",left:"LEFT SHIFT",right:"RIGHT SHIFT"};
+      ctx.strokeStyle=form.warning>0?"rgba(205,163,255,.68)":"rgba(205,163,255,.9)";ctx.lineWidth=2;ctx.setLineDash(form.warning>0?[8,7]:[]);
+      ctx.strokeRect(shape.x,shape.y,shape.w,shape.h);ctx.setLineDash([]);
+      text(`RIFT TIDE // ${form.warning>0?"SHIFT":"ACTIVE"}: ${labels[form.shape]||"RESHAPE"}`,shape.x+shape.w/2,shape.y+14,8,"#d4b8ff","center","DM Mono");
     }
     ctx.restore();
     ctx.fillStyle=palette.accent;ctx.font='10px "DM Mono",monospace';ctx.textAlign="left";ctx.fillText(stageNames[game.level],a.x+12,a.y-11);
