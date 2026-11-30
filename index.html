@@ -184,8 +184,12 @@ body.touch-layout .shell{margin:0 auto}
     needle:{hp:36,fire:1.75,color:"#91e4d3",bar:"#83ead4",label:"#b8fff0"},
     glider:{hp:40,fire:2.1,color:"#ff79c7",bar:"#ff79c7",label:"#ffc5e8"},
     prism:{hp:54,fire:2.65,color:"#b79aff",bar:"#b79aff",label:"#e0d2ff"},
-    coil:{hp:44,fire:1.9,color:"#ffcf70",bar:"#ffcf70",label:"#fff0b7"}
+    coil:{hp:44,fire:1.9,color:"#ffcf70",bar:"#ffcf70",label:"#fff0b7"},
+    vaultkeeper:{hp:88,fire:2.55,color:"#55bde0",bar:"#55bde0",label:"#a8edff"},
+    tidecantor:{hp:100,fire:2.8,color:"#d96fae",bar:"#d96fae",label:"#ffc5e8"},
+    duskserpent:{hp:112,fire:3.1,color:"#9a80e5",bar:"#9a80e5",label:"#d7c8ff"}
   };
+  const enemyNames={mote:"MOTE",shard:"SHARD",wisp:"WISP",warden:"WARDEN",needle:"NEEDLE",glider:"GLIDER",prism:"PRISM",coil:"COIL",vaultkeeper:"VAULT KEEPER",tidecantor:"TIDE CANTOR",duskserpent:"DUSK SERPENT"};
   const game = {
     screen:"title", level:0, phase:0, controlMode:initialControlMode, touchControlStyle:initialTouchControlStyle, elapsed:0, phaseTime:0, spawnTime:0, shake:0,
     turn:"player", turnMode:"command", turnNo:0, turnTimer:0, warningTimer:0,
@@ -338,13 +342,13 @@ body.touch-layout .shell{margin:0 auto}
   const storyScenes=[
     ["THE FIRST CROSSING","A seam opens in the dark. Your anchor-light catches a voice","beneath the silence: the Hollow Listener, keeping a little","star cupped in its hands."],
     ["AFTER THE FIRST ECHO","The Listener's shell cracks. Two small shapes drift from it,","guarding the garden path. The voice asks you to slow down;","you answer by keeping your light steady."],
-    ["A STAR IN THE CURRENT","The Listener's star pulls you into a river of glass. It is not","a prize, but a memory the creature cannot bear to release.","There are ten crossings left before the quiet."],
+    ["A STAR IN THE CURRENT","The Listener's star pulls you into a river of glass. A blue","stone sentinel—the Vault Keeper—mistakes your light for a key.","Its bright volleys punish movement; find the seams between."],
     ["THE GLASS CURRENT","Blue threads tug at your anchor. A Wisp circles the seam,","showing you how the Listener's fear changes its shape.","Your path is getting brighter—and more difficult."],
     ["MOURNING REACH","A Warden stands beside the dim shore. It remembers a sky","that no longer exists, and mistakes your warmth for daylight.","The Listener is learning to answer instead of lash out."],
-    ["THE DROWNED ARCHIVE","Old echoes rise like pages in a flooded room. A Needle","cuts a path through them, but leaves one memory untouched:","the star was once shared, not stolen."],
+    ["THE DROWNED ARCHIVE","Old echoes rise like pages in a flooded room. The Tide","Cantor rings blue and orange pulses through the stacks; listen","for the rule, then answer with the right kind of movement."],
     ["WOUND CHOIR","The void sings in several voices now. None of them belong","to the Listener alone. Your light reaches farther than before;","so does the danger."],
     ["STARLESS MARKET","The Wayfarer has no wares left but time. Spend your echoes","carefully: the next crossings will ask you to move, listen,","and choose what to carry."],
-    ["BLUE EMBER","A cold flame burns without consuming anything. The Listener","holds the star out for a moment, then draws it back. Its grip","is loosening, even if its fear is not."],
+    ["BLUE EMBER","A cold flame burns without consuming anything. The Dusk","Serpent coils around the seam, steering homing shards toward","three delayed mines. The Listener's grip begins to loosen."],
     ["THE LAST SHORE","Only one shore remains. The star's light falls across both","of you now. The Listener stops calling you an intruder, but","the void still tests every step."],
     ["QUIET MERIDIAN","At the center, the Listener lowers its guard. The star is a","memory you both helped carry. You can finish the fight—or","make room for the voice after the silence."]
   ];
@@ -421,13 +425,13 @@ body.touch-layout .shell{margin:0 auto}
       const formations=[
         [["mote",W*.5,arena.y+86]],
         [["mote",arena.x+145,arena.y+80],["shard",arena.x+arena.w-145,arena.y+170]],
-        [["wisp",arena.x+140,arena.y+72],["warden",W*.5,arena.y+55],["needle",arena.x+arena.w-140,arena.y+165]],
+        [["wisp",arena.x+140,arena.y+72],["warden",W*.5,arena.y+55],["needle",arena.x+arena.w-140,arena.y+165],["vaultkeeper",W*.7,arena.y+126]],
         [["wisp",W*.25,arena.y+72],["shard",W*.7,arena.y+145],["glider",W*.5,arena.y+100],["prism",W*.34,arena.y+180]],
         [["mote",W*.25,arena.y+70],["warden",W*.58,arena.y+105],["needle",W*.78,arena.y+185],["prism",W*.42,arena.y+165]],
-        [["wisp",W*.26,arena.y+94],["shard",W*.5,arena.y+60],["warden",W*.74,arena.y+145],["coil",W*.36,arena.y+180],["mote",W*.82,arena.y+185]],
+        [["wisp",W*.26,arena.y+94],["shard",W*.5,arena.y+60],["warden",W*.74,arena.y+145],["coil",W*.36,arena.y+180],["mote",W*.82,arena.y+185],["tidecantor",W*.52,arena.y+230]],
         [["needle",W*.2,arena.y+70],["mote",W*.4,arena.y+165],["wisp",W*.62,arena.y+80],["shard",W*.8,arena.y+190],["glider",W*.5,arena.y+125]],
         [["warden",W*.22,arena.y+80],["shard",W*.42,arena.y+155],["needle",W*.62,arena.y+75],["mote",W*.8,arena.y+175],["prism",W*.5,arena.y+115],["coil",W*.33,arena.y+95]],
-        [["wisp",W*.2,arena.y+70],["warden",W*.4,arena.y+155],["needle",W*.65,arena.y+90],["coil",W*.3,arena.y+175],["prism",W*.8,arena.y+165],["glider",W*.55,arena.y+80]],
+        [["wisp",W*.2,arena.y+70],["warden",W*.4,arena.y+155],["needle",W*.65,arena.y+90],["coil",W*.3,arena.y+175],["prism",W*.8,arena.y+165],["glider",W*.55,arena.y+80],["duskserpent",W*.5,arena.y+230]],
         [["shard",W*.16,arena.y+85],["wisp",W*.32,arena.y+170],["warden",W*.48,arena.y+65],["mote",W*.64,arena.y+165],["glider",W*.8,arena.y+120],["coil",W*.42,arena.y+185],["prism",W*.75,arena.y+75]],
         [["warden",W*.12,arena.y+75],["needle",W*.24,arena.y+170],["wisp",W*.36,arena.y+85],["shard",W*.48,arena.y+165],["glider",W*.6,arena.y+95],["prism",W*.72,arena.y+175],["coil",W*.84,arena.y+115],["mote",W*.51,arena.y+60]]
       ];
@@ -454,7 +458,7 @@ body.touch-layout .shell{margin:0 auto}
     const current=targets.indexOf(game.targetId),next=targets[(current+1+targets.length)%targets.length];
     game.targetId=next;
     const enemy=game.enemies.find(item=>item.id===next);
-    notice(`TARGET // ${enemy?enemy.type.toUpperCase():"THE HOLLOW LISTENER"}`,1.5);
+    notice(`TARGET // ${enemy?enemyNames[enemy.type]||enemy.type.toUpperCase():"THE HOLLOW LISTENER"}`,1.5);
   }
   function finishGame(ending){
     game.screen="win";game.ending=ending;game.best=Math.max(game.best,game.score);localStorage.setItem("void-best",String(game.best));
@@ -520,7 +524,7 @@ body.touch-layout .shell{margin:0 auto}
     const id=game.nextEnemyId++;
     const spec=enemySpecs[type]||enemySpecs.shard;
     const level= Math.min(10,game.level),maxHp=Math.round(spec.hp*(1+level*.075));
-    game.enemies.push({id,type,x,y,baseX:x,baseY:y,hp:maxHp,maxHp,fireInterval:Math.max(.85,spec.fire-level*.045),fireTimer:.9});
+    game.enemies.push({id,type,x,y,baseX:x,baseY:y,hp:maxHp,maxHp,fireInterval:Math.max(.85,spec.fire-level*.045),fireTimer:.9,signatureStep:0});
   }
   function spawnEnemyBurst(source,count,speed,color,r=5,rule="any"){
     for(let i=0;i<count;i++)spawnBullet(source.x,source.y,Math.PI*2*i/count+game.elapsed*.24,speed,r,color,0,0,rule);
@@ -725,9 +729,9 @@ body.touch-layout .shell{margin:0 auto}
       if(game.arenaSqueeze){const squeeze=game.arenaSqueeze;if(squeeze.warning>0)squeeze.warning=Math.max(0,squeeze.warning-dt);else{squeeze.elapsed+=dt;if(squeeze.elapsed>=squeeze.duration)game.arenaSqueeze=null}}
     }
     for(const enemy of game.enemies){
-      const phase=game.elapsed*1.7+enemy.baseX*.01,sway=enemy.type==="needle"?34:enemy.type==="warden"?15:24,bob=enemy.type==="warden"?5:9;
-      enemy.x=enemy.baseX+Math.sin(phase)*sway;enemy.y=enemy.baseY+Math.sin(game.elapsed*(enemy.type==="needle"?2.7:2)+enemy.baseX*.02)*bob;
-      enemy.vx=Math.cos(phase)*1.7*sway;enemy.vy=Math.cos(game.elapsed*2+enemy.baseX*.02)*bob*2;
+      const phase=game.elapsed*1.7+enemy.baseX*.01,sway=enemy.type==="needle"?34:enemy.type==="warden"?15:enemy.type==="vaultkeeper"?10:enemy.type==="duskserpent"?42:24,bob=enemy.type==="warden"?5:enemy.type==="vaultkeeper"?3:enemy.type==="duskserpent"?16:enemy.type==="tidecantor"?13:9;
+      enemy.x=enemy.baseX+Math.sin(phase*(enemy.type==="duskserpent"?1.25:1))*sway;enemy.y=enemy.baseY+Math.sin(game.elapsed*(enemy.type==="needle"?2.7:enemy.type==="duskserpent"?2.8:2)+enemy.baseX*.02)*bob;
+      enemy.vx=Math.cos(phase*(enemy.type==="duskserpent"?1.25:1))*1.7*sway;enemy.vy=Math.cos(game.elapsed*(enemy.type==="duskserpent"?2.8:2)+enemy.baseX*.02)*bob*2;
     }
     if(game.turn==="boss"&&game.turnMode==="attack"&&game.rainSecondTimer>0){
       game.rainSecondTimer-=dt;
@@ -789,6 +793,9 @@ body.touch-layout .shell{margin:0 auto}
             else if(enemy.type==="needle")aimedSpread(2,.2,270,"#a4f3df",null,.55,enemy);
             else if(enemy.type==="glider")aimedSpread(3,.46,220+game.level*3,"#ffad62",null,0,enemy,"still");
             else if(enemy.type==="prism")spawnEnemyBurst(enemy,8,165+game.level*2,"#69c4ff",4,"moving");
+            else if(enemy.type==="vaultkeeper"){setRuleHint("VAULT // BLUE: MOVE = HIT. HOLD STILL.","#69c4ff");aimedSpread(5+Math.min(2,Math.floor(game.level/5)),.5,188+game.level*3,"#69c4ff",null,0,enemy,"moving")}
+            else if(enemy.type==="tidecantor"){const blue=enemy.signatureStep++%2===0,rule=blue?"moving":"still",color=blue?"#69c4ff":"#ffad62";setRuleHint(blue?"CANTOR // BLUE: MOVE = HIT. HOLD STILL.":"CANTOR // ORANGE: STILL = HIT. KEEP MOVING.",color);spawnEnemyBurst(enemy,8,148+game.level*2,color,4,rule)}
+            else if(enemy.type==="duskserpent"){setRuleHint("SERPENT // BLUE: MOVE = HIT + DELAYED MINES.","#bba5ff");aimedSpread(2,.2,225+game.level*3,"#bba5ff",null,.6,enemy,"moving");spawnMineField(3)}
             else aimedSpread(2,.3,285+game.level*3,"#ffcf70",null,.5,enemy);
             playCombatCue("minionAttack");
             enemy.fireTimer=enemy.fireInterval;
@@ -913,13 +920,31 @@ body.touch-layout .shell{margin:0 auto}
       }else if(enemy.type==="prism"){
         ctx.rotate(Math.PI/4);ctx.fillStyle="#65509e";ctx.fillRect(-15,-15,30,30);ctx.strokeStyle="#e0d2ff";ctx.lineWidth=1.5;ctx.strokeRect(-15,-15,30,30);
         ctx.rotate(-Math.PI/4);ctx.fillStyle="#f1e9ff";ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(8,0);ctx.lineTo(0,10);ctx.lineTo(-8,0);ctx.closePath();ctx.fill();
+      }else if(enemy.type==="vaultkeeper"){
+        ctx.rotate(Math.sin(game.elapsed*.7)*.035);ctx.strokeStyle="rgba(125,220,255,.55)";ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,0,25,34,0,0,Math.PI*2);ctx.stroke();
+        ctx.fillStyle="#265d78";ctx.beginPath();ctx.moveTo(0,-29);ctx.lineTo(16,-9);ctx.lineTo(12,18);ctx.lineTo(0,27);ctx.lineTo(-12,18);ctx.lineTo(-16,-9);ctx.closePath();ctx.fill();
+        ctx.strokeStyle="#a8edff";ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle="#63c8e9";ctx.beginPath();ctx.moveTo(-8,-10);ctx.lineTo(0,-19);ctx.lineTo(8,-10);ctx.lineTo(0,-2);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#e4fbff";ctx.shadowColor="#8ce5ff";ctx.shadowBlur=12;ctx.beginPath();ctx.arc(0,8,4+Math.sin(game.elapsed*4)*.7,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle="#d7f8ff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-21,4);ctx.lineTo(-15,8);ctx.moveTo(21,4);ctx.lineTo(15,8);ctx.stroke();
+      }else if(enemy.type==="tidecantor"){
+        ctx.rotate(Math.sin(game.elapsed*.8)*.06);ctx.strokeStyle="rgba(255,172,221,.55)";ctx.lineWidth=1.3;
+        for(let i=0;i<3;i++){const a=game.elapsed*.8+i*Math.PI*2/3;ctx.beginPath();ctx.ellipse(0,0,23,23,a,Math.PI*.08,Math.PI*.92);ctx.stroke()}
+        ctx.fillStyle="#75365f";ctx.beginPath();ctx.moveTo(-15,-12);ctx.quadraticCurveTo(0,-25,15,-12);ctx.lineTo(12,11);ctx.quadraticCurveTo(0,22,-12,11);ctx.closePath();ctx.fill();
+        ctx.strokeStyle="#ffc5e8";ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle="#f58bc5";ctx.beginPath();ctx.arc(0,0,6+Math.sin(game.elapsed*4)*1,0,Math.PI*2);ctx.fill();
+        for(let i=0;i<3;i++){const a=game.elapsed*1.1+i*Math.PI*2/3;ctx.fillStyle=i%2?"#ffd0ea":"#ffad62";ctx.beginPath();ctx.arc(Math.cos(a)*25,Math.sin(a)*25,3.2,0,Math.PI*2);ctx.fill()}
+      }else if(enemy.type==="duskserpent"){
+        ctx.strokeStyle="#514276";ctx.lineWidth=9;ctx.lineCap="round";ctx.beginPath();
+        for(let i=4;i>=0;i--){const x=-i*10,y=Math.sin(game.elapsed*3-i*.72)*9;if(i===4)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
+        for(let i=4;i>=1;i--){const x=-i*10,y=Math.sin(game.elapsed*3-i*.72)*9;ctx.fillStyle=i%2?"#63528e":"#7966ad";ctx.beginPath();ctx.arc(x,y,7-i*.45,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#c8b7ff";ctx.lineWidth=1;ctx.stroke()}
+        ctx.fillStyle="#544278";ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(0,-13);ctx.lineTo(-10,-4);ctx.lineTo(-8,8);ctx.lineTo(4,13);ctx.closePath();ctx.fill();
+        ctx.strokeStyle="#d7c8ff";ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle="#fff0ff";ctx.shadowColor="#d7c8ff";ctx.shadowBlur=10;ctx.beginPath();ctx.arc(1,-2,3.2,0,Math.PI*2);ctx.fill();
       }else{
         ctx.strokeStyle="#ad812f";ctx.lineWidth=7;ctx.beginPath();ctx.arc(0,0,14,.2,Math.PI*1.85);ctx.stroke();ctx.strokeStyle="#fff0b7";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,20,Math.PI*1.05,Math.PI*1.95);ctx.stroke();
         ctx.fillStyle="#fff4d4";ctx.beginPath();ctx.arc(0,0,4,0,Math.PI*2);ctx.fill();
       }
       ctx.restore();
       bar(enemy.x-18,enemy.y-29,36,3,enemy.hp/enemy.maxHp,spec.bar,"rgba(34,24,44,.8)");
-      ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=spec.label;ctx.font='7px "DM Mono",monospace';ctx.fillText(enemy.type.toUpperCase(),enemy.x,enemy.y+29);
+      ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=spec.label;ctx.font='7px "DM Mono",monospace';ctx.fillText(enemyNames[enemy.type]||enemy.type.toUpperCase(),enemy.x,enemy.y+29);
     }
   }
   function drawTelegraph(){
@@ -937,7 +962,8 @@ body.touch-layout .shell{margin:0 auto}
       const spec=enemySpecs[enemy.type]||enemySpecs.shard;
       const x=clamp(game.player.x+game.player.vx*.3,arena.x+24,arena.x+arena.w-24);
       const y=clamp(game.player.y+game.player.vy*.3,arena.y+24,arena.y+arena.h-24);
-      const labels={mote:"MOTE LOCK",shard:"SHARD BURST",wisp:"WISP CHORUS",warden:"WARDEN FAN",needle:"NEEDLE LINE",glider:"GLIDER ANCHOR",prism:"PRISM CURRENT",coil:"COIL TRACKER"};
+      const eliteRule=enemy.type==="tidecantor"?(enemy.signatureStep%2===0?"BLUE // MOVE = HIT":"ORANGE // STILL = HIT"):"";
+      const labels={mote:"MOTE LOCK",shard:"SHARD BURST",wisp:"WISP CHORUS",warden:"WARDEN FAN",needle:"NEEDLE LINE",glider:"GLIDER ANCHOR",prism:"PRISM CURRENT",coil:"COIL TRACKER",vaultkeeper:"VAULT // BLUE: MOVE = HIT",tidecantor:`CANTOR // ${eliteRule}`,duskserpent:"SERPENT // BLUE MOVE = HIT + MINES"};
       ctx.save();ctx.strokeStyle=spec.color;ctx.fillStyle=spec.label;ctx.globalAlpha=.8;ctx.lineWidth=1.4;
       ctx.beginPath();ctx.arc(x,y,11+pulse*3,0,Math.PI*2);ctx.stroke();text(labels[enemy.type]||"ENEMY LOCK",x,y-24,7,spec.label,"center","DM Mono");ctx.restore();
     }
@@ -995,7 +1021,7 @@ body.touch-layout .shell{margin:0 auto}
     bar(124,87,68,5,1-game.player.dashCd/(game.player.dashCooldown||.8),game.player.dashCd>0?"#514868":"#83ead4","rgba(49,42,68,.8)");
     ctx.fillText("MERCY",214,91);bar(260,87,92,5,game.resonance/100,"#f1c0ff","rgba(49,42,68,.8)");
     const selected=game.enemies.find(enemy=>enemy.id===game.targetId);
-    const target=game.targetId==="boss"||!selected?"LISTENER":selected.type.toUpperCase();
+    const target=game.targetId==="boss"||!selected?"LISTENER":enemyNames[selected.type]||selected.type.toUpperCase();
     ctx.textAlign="left";ctx.fillText(`AIM ${target}`,390,91);ctx.fillText(`THREATS ${game.enemies.length}`,520,91);ctx.fillText(`ECHOES ${game.currency}`,650,91);
     ctx.textAlign="right";ctx.fillText(`BEST ${game.best}`,878,91);ctx.fillStyle=game.muted?"#625d70":"#8d83a2";ctx.fillText(game.muted?"SOUND OFF [M]":"SOUND ON [M]",878,109);
   }
@@ -1181,7 +1207,7 @@ body.touch-layout .shell{margin:0 auto}
     if(game.screen==="over"||game.screen==="win"){reset();return}
     if(game.screen==="play"&&game.enemies.length){
       const enemy=game.enemies.find(item=>Math.hypot(pos.x-item.x,pos.y-item.y)<28);
-      if(enemy){if(game.turn==="player"){game.targetId=enemy.id;notice(`TARGET // ${enemy.type.toUpperCase()}`,1.5)}return}
+      if(enemy){if(game.turn==="player"){game.targetId=enemy.id;notice(`TARGET // ${enemyNames[enemy.type]||enemy.type.toUpperCase()}`,1.5)}return}
     }
     if(game.screen==="play"&&pos.y>=553&&pos.y<=592&&pos.x>=arena.x&&pos.x<=arena.x+arena.w){
       const gap=8,w=(arena.w-gap*3)/4;chooseCommand(Math.min(3,Math.floor((pos.x-arena.x)/(w+gap))));return;

@@ -64,10 +64,15 @@ choosing an Act.
 
 Each committed non-Mercy command begins the Hollow Listener's attack turn;
 Mercy ends the campaign when available. Dodge with movement and dash during the
-warning and attack windows. The eight enemy kinds—Motes, Shards, Wisps,
+warning and attack windows. The regular enemy kinds—Motes, Shards, Wisps,
 Wardens, Needles, Gliders, Prisms, and Coils—have distinct silhouettes and
-firing patterns. Each fight spawns one finite enemy wave; it never respawns
-after being defeated or cleared by a boss phase transition.
+firing patterns. Three named elites join Levels 3, 6, and 9: the Vault Keeper
+launches blue movement-punishing volleys, the Tide Cantor alternates blue and
+orange rings, and the Dusk Serpent sends homing blue trackers alongside delayed
+rift mines. Each elite has its own animated 2D design and can be targeted with
+Tab or a click. The Hollow Listener remains the three-phase boss in every
+fight. Each fight spawns one finite enemy wave; it never respawns after being
+defeated or cleared by a boss phase transition.
 
 The three boss phases retain distinct attack sets. Phase 2 includes one falling
 rain wave and basic vertical/horizontal lasers; Phase 3 includes a two-wave rain
