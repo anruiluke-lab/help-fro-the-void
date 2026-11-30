@@ -1,6 +1,12 @@
 help fro the void
 =================
 
+V5 RELEASE
+----------
+V5 adds a larger, progressively unlocked set of original attack patterns while
+keeping the campaign, three boss phases, elite fights, mobile controls, and
+turn-based command flow.
+
 An original, self-contained, void-themed boss-fight campaign. No game engine,
 external assets, install, network connection, or server is required.
 
@@ -76,19 +82,23 @@ defeated or cleared by a boss phase transition.
 
 The three boss phases retain distinct attack sets. Phase 2 includes one falling
 rain wave and basic vertical/horizontal lasers; Phase 3 includes a two-wave rain
-and denser laser variants. Lasers now pulse more frequently as phases and levels
-advance, with new rotating beams and multi-angle fans; the next pulse waits for
-active beams and combined sequences to clear. Across the 11 fights, later
-encounters add leading volleys, fans, radial rings, homing and bouncing shots,
+and denser laser variants. Lasers pulse more frequently as phases and levels
+advance, with rotating beams and multi-angle fans; the next pulse waits for
+active beams and combined sequences to clear. Across the 11 fights, the existing
+arsenal includes leading volleys, fans, radial rings, homing and bouncing shots,
 delayed rift mines, safe-gap lane walls, sweeping/cross lasers, and sequential
-full-arena blue/orange laser grids. Arena reshapes are announced before they
-temporarily become narrow, wide/low, tall/thin, or shift left/right; the
-movement bounds match the visible shape. Blue grids damage movement, so hold
-still in a safe lane; orange grids damage stillness, so keep moving between the
-warned lanes. Combined patterns give time to switch rules. Other blue attacks
-hurt if you move during the attack window, so hold still to evade them. Orange
-attacks hurt if you stay still, so keep moving to evade them. Color and warning
-labels state the rule before the strike; the shapes and art are original. After
+full-arena blue/orange laser grids. V5 adds orbit slings that release after
+circling, blue prism seeds that split into three, curved crescent weaves,
+three-pulse gates with shifting safe gaps, echo-mark mines with cross or bloom
+bursts, and blue-to-orange polarity rings. These patterns unlock and combine
+progressively in later levels and boss phases.
+
+Arena reshapes are announced before they temporarily become narrow, wide/low,
+tall/thin, or shift left/right; the movement bounds match the visible shape.
+Blue attacks damage movement, so hold still to evade them. Orange attacks damage
+stillness, so keep moving. Multi-rule sequences label both rules and leave time
+to switch. New attacks have visible trajectories, countdown rings, or safe-gap
+warnings before their dangerous follow-up; shapes and art are original. After
 each turn, incoming shots clear and commands unlock again.
 
 Attack targets the Hollow Listener by default; use Tab or click a minion to
